@@ -39,9 +39,16 @@ def validate(line: str) -> None:
 
 
 def write_entry(line: str) -> None:
-    """Write the validated line plus a trailing newline to the output file."""
+    """Write the validated line plus a trailing newline to the output file.
+
+    The write is atomic: the line goes to a temporary file in the same
+    directory first, then replaces the output, so a crash mid-write
+    never leaves a partial entry behind.
+    """
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(line + "\n", encoding="utf-8")
+    tmp_path = OUTPUT_PATH.with_suffix(".tmp")
+    tmp_path.write_text(line + "\n", encoding="utf-8")
+    tmp_path.replace(OUTPUT_PATH)
 
 
 def main() -> None:
