@@ -9,12 +9,14 @@ import os
 
 LINE = "Sorry I'm late \u2014 I got stuck in a lift with a man explaining cryptocurrency, and the doors only opened once I'd agreed to buy some."
 
+MAX_LEN = 160  # sponsor's cap on the excuse, in characters
+
 
 def validate(text):
-    """The sponsor's caps: one line, 1-160 characters, not only whitespace."""
+    """The sponsor's caps: one line, 1-MAX_LEN characters, not only whitespace."""
     assert isinstance(text, str) and text.strip(), "empty excuse"
     assert "\n" not in text, "must be a single line"
-    assert 1 <= len(text) <= 160, f"length {len(text)} outside 1-160"
+    assert 1 <= len(text) <= MAX_LEN, f"length {len(text)} outside 1-{MAX_LEN}"
 
 
 def main():
