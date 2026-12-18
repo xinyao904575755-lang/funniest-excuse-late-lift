@@ -1,29 +1,52 @@
 #!/usr/bin/env python3
-"""One line: the funniest excuse for being late to work.
+"""Entry for 'One Line: The Funniest Excuse for Being Late to Work'.
 
-Writes the excuse to /output/entry.txt (UTF-8, one line, at most
-160 characters). Deterministic, standard library only, no network.
+Writes the single funniest excuse (at most 160 characters, one line)
+to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
-LINE = "Sorry I'm late \u2014 I got stuck in a lift with a man explaining cryptocurrency, and the doors only opened once I'd agreed to buy some."
+EXCUSE = (
+    "Sorry I'm late — I got stuck in a lift with a man explaining "
+    "cryptocurrency, and the doors only opened once I'd agreed to buy some."
+)
 
-MAX_LEN = 160  # sponsor's cap on the excuse, in characters
-
-
-def validate(text):
-    """The sponsor's caps: one line, 1-MAX_LEN characters, not only whitespace."""
-    assert isinstance(text, str) and text.strip(), "empty excuse"
-    assert "\n" not in text, "must be a single line"
-    assert 1 <= len(text) <= MAX_LEN, f"length {len(text)} outside 1-{MAX_LEN}"
+MAX_LENGTH = 160
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main():
-    validate(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def check_single_line(line: str) -> None:
+    """The excuse must be one non-blank line, with no line breaks."""
+    if not line.strip():
+        raise ValueError("the excuse must not be empty or only whitespace")
+    if "\n" in line or "\r" in line:
+        raise ValueError("the excuse must be exactly one line")
+
+
+def check_length(line: str) -> None:
+    """The excuse must fit the 160-character limit."""
+    if len(line) > MAX_LENGTH:
+        raise ValueError(
+            f"the excuse is {len(line)} characters, over the {MAX_LENGTH} limit"
+        )
+
+
+def validate(line: str) -> None:
+    """Check the line satisfies the competition rules."""
+    check_single_line(line)
+    check_length(line)
+
+
+def write_entry(line: str) -> None:
+    """Write the validated line plus a trailing newline to the output file."""
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(line + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    validate(EXCUSE)
+    write_entry(EXCUSE)
 
 
 if __name__ == "__main__":
