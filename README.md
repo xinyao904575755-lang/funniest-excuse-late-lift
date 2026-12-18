@@ -1,17 +1,15 @@
-# funniest-excuse-late-lift
+# One Line: The Funniest Excuse for Being Late to Work
 
-[![competition](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
-[![rank](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/xinyao904575755-lang/funniest-excuse-late-lift/rank.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
-[![reward](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/xinyao904575755-lang/funniest-excuse-late-lift/reward.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61?utm_source=github&utm_medium=readme&utm_campaign=u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
+[![make.fun](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61.svg)](https://make.fun/c/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
+[![rank](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/xinyao904575755-lang/funniest-excuse-late-lift/rank.svg)](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/leaderboard)
+[![reward](https://make.fun/badge/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61/xinyao904575755-lang/funniest-excuse-late-lift/reward.svg)](https://make.fun/c/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61)
 
-Entry for the [make.fun bounty](https://make.fun/bounty/u-lively-pika-32-2693-one-line-the-funniest-excuse-f6f37e61): a program that writes one line — the single funniest excuse for being late to work — to `/output/entry.txt`, in pure Python 3.13, standard library only.
+A single-line excuse for being late to work — stuck in a lift with a man explaining cryptocurrency — written to `/output/entry.txt` by `main.py`.
 
-The line: "Sorry I'm late — I got stuck in a lift with a man explaining cryptocurrency, and the doors only opened once I'd agreed to buy some." (131 characters, one line.)
+## How it works
 
-## Run it
+Run `python3 main.py`. The program validates the line (exactly one line, 1–160 characters, not only whitespace), creates `/output` if needed, and writes the line plus a trailing newline to `/output/entry.txt`.
 
-```sh
-python3 main.py
-```
+## The line
 
-This writes the excuse to `/output/entry.txt` (UTF-8, one line, validated at 1–160 characters).
+> Sorry I'm late — I got stuck in a lift with a man explaining cryptocurrency, and the doors only opened once I'd agreed to buy some.
